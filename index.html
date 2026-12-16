@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10141b;color:white;font-family:Arial,sans-serif}
+header{background:#191f29;padding:22px;text-align:center;border-bottom:2px solid #35c879}
+header h1{margin:0;color:#35c879;font-size:30px}
+header p{color:#aaa}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#202733}
+nav button{background:none;color:white;border:0;padding:16px;font-size:15px}
+nav button:active,nav button:hover{background:#35c879;color:#10141b}
+main{max-width:950px;margin:auto;padding:20px}
+section{display:none}
+section.active{display:block}
+h2{color:#35c879}
+.card{background:#202733;border-radius:12px;padding:18px;margin:15px 0}
+#map{height:400px;background-color:#263e36;background-image:linear-gradient(35deg,transparent 45%,#536b50 46%,#536b50 48%,transparent 49%),linear-gradient(120deg,transparent 45%,#536b50 46%,#536b50 48%,transparent 49%);background-size:90px 90px;position:relative;overflow:hidden;border-radius:12px;touch-action:none}
+#mapContent{position:absolute;inset:0;transform-origin:center}
+.marker{position:absolute;font-size:25px;cursor:pointer}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#10141b;border:1px solid #555;color:white;border-radius:8px}
+.action{background:#35c879;color:#10141b;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+footer{text-align:center;color:#888;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>GTA 6 WORLD</h1>
+<p>Твій світ GTA 6. Карта, відео та спільнота.</p>
+</header>
+<nav>
+<button onclick="show('home')">Головна</button>
+<button onclick="show('mapPage')">Карта</button>
+<button onclick="show('chat')">Спільнота</button>
+<button onclick="show('videos')">Відео</button>
+<button onclick="show('news')">Новини</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="card">
+<h2>Ласкаво просимо до GTA 6 WORLD!</h2>
+<p>Тут гравці зможуть ділитися знахідками, відео, секретами та спілкуватися.</p>
+<button class="action" onclick="show('mapPage')">Відкрити карту</button>
+</div>
+<div class="card"><h2>🗺️ Карта GTA 6</h2><p>Досліджуй світ і знаходь цікаві місця.</p></div>
+<div class="card"><h2>💬 Спільнота</h2><p>Обговорюй GTA 6 з іншими гравцями.</p></div>
+<div class="card"><h2>🎬 Відео</h2><p>Ділися цікавими відео.</p></div>
+</section>
+<section id="mapPage">
+<h2>🗺️ Карта GTA 6</h2>
+<p>Демо карти: торкайся та перетягуй, щоб рухати полотно. Натисни, щоб додати позначку.</p>
+<div id="map"><div id="mapContent"></div></div>
+<p>
+<button class="action" onclick="zoom(1.2)">+</button>
+<button class="action" onclick="zoom(0.8)">−</button>
+<button class="action" onclick="resetMap()">Скинути</button>
+</p>
+<p>⚠️ Це поки тестове полотно, не справжня карта GTA 6. Підключимо карту окремо.</p>
+</section>
+<section id="chat">
+<h2>💬 Спільнота GTA 6</h2>
+<div class="card"><p>Тут з'явиться спільний чат гравців.</p><p>Підключимо реєстрацію та базу повідомлень.</p></div>
+</section>
+<section id="videos">
+<h2>🎬 Відео GTA 6</h2>
+<div class="card"><p>Тут будуть відео, огляди та знахідки гравців.</p><p>Додамо завантаження відео.</p></div>
+</section>
+<section id="news">
+<h2>📰 Новини GTA 6</h2>
+<div class="card"><p>Тут будуть новини та оновлення GTA 6.</p></div>
+</section>
+</main>
+<footer>GTA 6 WORLD © 2026</footer>
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+let scale=1,x=0,y=0;
+const map=document.getElementById('map');
+const content=document.getElementById('mapContent');
+function update(){content.style.transform=`translate(${x}px,${y}px) scale(${scale})`}
+function zoom(v){scale=Math.max(.5,Math.min(3,scale*v));update()}
+function resetMap(){scale=1;x=0;y=0;update()}
+let drag=false,sx=0,sy=0;
+map.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-x;sy=e.clientY-y;map.setPointerCapture(e.pointerId)});
+map.addEventListener('pointermove',e=>{if(drag){x=e.clientX-sx;y=e.clientY-sy;update()}});
+map.addEventListener('pointerup',()=>drag=false);
+map.addEventListener('click',e=>{
+if(Math.abs(e.clientX-sx)>5)return;
+const r=map.getBoundingClientRect();
+const m=document.createElement('span');
+m.className='marker';
+m.textContent='📍';
+m.style.left=(e.clientX-r.left)+'px';
+m.style.top=(e.clientY-r.top)+'px';
+content.appendChild(m);
+});
+</script>
+</body>
+</html>
