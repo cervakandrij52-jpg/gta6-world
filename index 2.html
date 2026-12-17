@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b14">
+<title>GTA 6 WORLD — Leonida</title>
+<style>
+:root{--bg:#090b14;--panel:#111626;--line:#283149;--text:#f7f5f2;--muted:#aeb5c8;--pink:#ff5b9b;--cyan:#62e8e3;--gold:#ffc66d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.top{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#090b14eF;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.logo{font-weight:1000;letter-spacing:1.5px;font-size:20px}.logo b{color:var(--pink)}.nav{display:flex;gap:25px;color:#c5cada;font-size:13px}.nav a:hover{color:var(--cyan)}
+.hero{min-height:590px;position:relative;overflow:hidden;display:flex;align-items:center;padding:80px 8%;background:radial-gradient(ellipse at 70% 30%,#ff7b7955,transparent 35%),radial-gradient(ellipse at 82% 65%,#5a3b9c99,transparent 45%),linear-gradient(125deg,#15162c 0%,#301d42 40%,#b84c68 72%,#f3a36a 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b14ed 0%,#090b1499 48%,transparent 100%),linear-gradient(0deg,#090b14 0%,transparent 35%)}
+.sun{position:absolute;width:270px;height:270px;border-radius:50%;right:16%;top:12%;background:linear-gradient(#ffe0a2,#ff7c91);box-shadow:0 0 90px #ff8c9a88}
+.skyline{position:absolute;bottom:0;right:0;width:68%;height:48%;display:flex;align-items:end;gap:9px;opacity:.8}
+.building{flex:1;background:linear-gradient(90deg,#11152b,#24213d);border-top:3px solid #ffb18a;box-shadow:inset 0 0 0 1px #ffffff12;position:relative}
+.building:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(0deg,transparent 0 17px,#ffca8a88 18px 20px),repeating-linear-gradient(90deg,transparent 0 18px,#7be6e077 19px 21px);opacity:.65}
+.palm{position:absolute;right:9%;bottom:18%;font-size:100px;filter:drop-shadow(0 8px 8px #111)}
+.hero-content{position:relative;z-index:2;max-width:620px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(46px,8vw,88px);line-height:.92;letter-spacing:-3px;margin:18px 0 16px;font-weight:1000;text-shadow:0 5px 25px #0007}
+h1 span{display:block;color:#ff8bb4}.lead{font-size:16px;line-height:1.65;color:#e3dce8;max-width:490px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:8px;font-size:13px;font-weight:900;letter-spacing:.4px;background:linear-gradient(100deg,#ff5b9b,#ff996f);color:#160e1b;box-shadow:0 8px 28px #ff5b9b44}.btn.alt{background:#ffffff12;color:white;border:1px solid #ffffff45;box-shadow:none}
+.stats{display:flex;gap:26px;margin-top:38px}.stat strong{display:block;font-size:19px}.stat small{color:#d4c7d8;font-size:10px;letter-spacing:1px}
+.section{padding:64px 7%;max-width:1300px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.kicker{color:var(--pink);font-size:10px;font-weight:900;letter-spacing:2px}.section h2{font-size:30px;margin:8px 0 0}.section p.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#151b2b,#0d111d)}.feature .ico{font-size:25px}.feature h3{margin:13px 0 7px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.map-wrap{border:1px solid #354057;border-radius:14px;overflow:hidden;background:#111626;box-shadow:0 18px 55px #0008}
+.mapbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:10px;background:#151c2d}.mapbar strong{font-size:14px}.mapbar a{font-size:11px;color:var(--cyan);font-weight:800}
+iframe{display:block;width:100%;height:650px;border:0;background:#111626}
+.disclaimer{text-align:center;color:#778197;font-size:10px;padding:24px 12px 35px}
+@media(max-width:700px){.top{padding:0 16px}.nav{gap:12px;font-size:11px}.nav a:nth-child(3){display:none}.hero{min-height:600px;padding:65px 22px 100px}.sun{width:190px;height:190px;right:7%;top:15%}.skyline{width:100%;height:34%;opacity:.6}.palm{right:4%;bottom:15%;font-size:70px}h1{letter-spacing:-2px}.lead{font-size:14px}.stats{gap:18px}.section{padding:48px 16px}.features{grid-template-columns:1fr}.section-head{display:block}.section h2{font-size:26px}iframe{height:68vh;min-height:480px}.mapbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">GTA 6 <b>WORLD</b></a>
+  <nav class="nav"><a href="#map">КАРТА</a><a href="#world">МОЖЛИВОСТІ</a><a href="https://gta6.fbritoferreira.com/?style=night" target="_blank" rel="noopener">ПОВНА КАРТА ↗</a></nav>
+</header>
+<section class="hero">
+  <div class="sun"></div>
+  <div class="skyline">
+    <div class="building" style="height:46%"></div><div class="building" style="height:70%"></div>
+    <div class="building" style="height:55%"></div><div class="building" style="height:88%"></div>
+    <div class="building" style="height:63%"></div><div class="building" style="height:76%"></div>
+    <div class="building" style="height:42%"></div><div class="building" style="height:59%"></div>
+  </div>
+  <div class="palm">🌴</div>
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO LEONIDA • FAN COMMUNITY</div>
+    <h1>GTA 6 <span>WORLD</span></h1>
+    <p class="lead">Твій світ Grand Theft Auto VI. Досліджуй Леоніду, знаходь цікаві місця та відкривай карту разом зі спільнотою.</p>
+    <div class="actions"><a class="btn" href="#map">ВІДКРИТИ КАРТУ ↘</a><a class="btn alt" href="#world">ДОСЛІДИТИ САЙТ</a></div>
+    <div class="stats"><div class="stat"><strong>LEONIDA</strong><small>ВЕЛИКИЙ СВІТ</small></div><div class="stat"><strong>MAP</strong><small>ІНТЕРАКТИВНА КАРТА</small></div><div class="stat"><strong>COMMUNITY</strong><small>ГРАЙ ТА ДІЛИСЬ</small></div></div>
+  </div>
+</section>
+<section class="section" id="world">
+  <div class="section-head"><div><div class="kicker">ТВІЙ НАВІГАТОР У LEONIDA</div><h2>Досліджуй кожен куточок</h2></div><p class="sub">GTA 6 WORLD — фанатський проєкт для спільноти.</p></div>
+  <div class="features">
+    <article class="feature"><div class="ico">🗺️</div><h3>Інтерактивна карта</h3><p>Переміщуй карту пальцем, змінюй масштаб і переглядай позначені місця.</p></article>
+    <article class="feature"><div class="ico">📍</div><h3>Цікаві локації</h3><p>Досліджуй місця та позначки, доступні на відкритій карті Leonida.</p></article>
+    <article class="feature"><div class="ico">🌴</div><h3>Світ спільноти</h3><p>Це основа майбутнього фан-сайту з розділами про транспорт, секрети й знахідки.</p></article>
+  </div>
+</section>
+<section class="section" id="map">
+  <div class="section-head"><div><div class="kicker">ВИВЧАЙ LEONIDA</div><h2>Карта GTA 6</h2><p class="sub">Спробуй рухати карту та збільшувати її двома пальцями.</p></div></div>
+  <div class="map-wrap"><div class="mapbar"><strong>LEONIDA INTERACTIVE MAP</strong><a href="https://gta6.fbritoferreira.com/?style=night" target="_blank" rel="noopener">ВІДКРИТИ ОКРЕМО ↗</a></div>
+  <iframe src="https://gta6.fbritoferreira.com/?embed=1&style=night" title="Інтерактивна карта Leonida" loading="lazy" allowfullscreen></iframe></div>
+</section>
+<footer class="disclaimer">GTA 6 WORLD — неофіційний фан-проєкт, не пов’язаний із Rockstar Games. Карта: Open GTA 6 Map, CC BY 4.0.</footer>
+</body>
+</html>
